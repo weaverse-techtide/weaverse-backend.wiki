@@ -21,8 +21,8 @@ upstream        https://github.com/weaverse-techtide/weaverse-backend.git (push)
 ```
 git pull upstream dev
 ```
-5. rebase main
+5. local main을 rebase한다.
 ```
 git rebase main
 ```
-6. 그리고 push 후 PR 보낸다.
+6. 그리고 개인 repo에 push하고 조직 dev에 PR 날린다.
