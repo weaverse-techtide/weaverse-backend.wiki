@@ -4,7 +4,7 @@
 
 <details>
 <summary> 1주차 주간 회고</summary>
-<div>
+<div markdown='1'>
 - [[📌 WEEK1 팀 회고록|WEEK-1-팀-회고록]]  
 - [[WEEK1 개인 회고록 유원길|WEEK1-팀-회고록-유원길👨‍💻]]  
 - [[WEEK1 개인 회고록 이유정|WEEK1-팀-회고록-이유정👩‍💻]]  
