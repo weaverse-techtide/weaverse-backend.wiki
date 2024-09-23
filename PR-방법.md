@@ -10,9 +10,12 @@ git remote add upstream https://github.com/weaverse-techtide/weaverse-backend.gi
 - origin은 개인 REPO
 - upstream은 조직 REPO
 
-![image](https://github.com/user-attachments/assets/604cdf3b-5af7-4594-83b4-3cef22d7037e)
-
-
+```
+origin  https://github.com/AlbertImKr/weaverse-backend.git (fetch)
+origin  https://github.com/AlbertImKr/weaverse-backend.git (push)
+upstream        https://github.com/weaverse-techtide/weaverse-backend.git (fetch)
+upstream        https://github.com/weaverse-techtide/weaverse-backend.git (push)
+```
 
 4. 조직 dev 가져온다
 ```
