@@ -74,3 +74,30 @@ venv(가상환경)
 requirements.txt
 - 비교(tradeoff)
 - 선택 이유(tradeoff가 있음에도)
+
+## 기능 명세
+### 3.1 사용자 관리 (User)
+####  사용자 CRUD - 
+
+### 3.2 과목 관리 (Course)
+####  과목 CRUD
+
+### 3.3 학습 진행 관리 (Learning Progress)
+####  학습 진행 CRUD
+
+### 3.4 미션 및 평가 (Mission and Assessment)
+####  미션 CRUD
+
+### 3.5 수료 인증 (Certification)
+####  수료증 CRUD
+
+### 3.6 결제 시스템 (Payment)
+####  결제 CRUD
+
+### 3.7 대시보드 및 통계 (Dashboard and Statistics)
+
+### 3.8 시스템 관리 (System Management)
+#### 설정 관리
+
+### 3.9 알림 시스템 (Notification)
+#### 알림 CRUD
