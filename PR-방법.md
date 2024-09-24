@@ -17,12 +17,13 @@ upstream        https://github.com/weaverse-techtide/weaverse-backend.git (fetch
 upstream        https://github.com/weaverse-techtide/weaverse-backend.git (push)
 ```
 
+
 4. 조직 dev 가져온다
 ```
 git pull upstream dev
 ```
 5. local main을 rebase한다.
 ```
-git rebase main
+git rebase upstream/dev
 ```
 6. 그리고 개인 repo에 push하고 조직 dev에 PR 날린다.
