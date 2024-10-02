@@ -104,6 +104,3 @@ requirements.txt
 ### 3.9 알림 시스템 (Notification)
 #### 알림 CRUD
 
-## 버전 관리:
-psycopg2는 오래된 버전으로, Python 2와 3을 모두 지원합니다.
-psycopg는 최신 버전(psycopg 3)으로, Python 3.7+ 버전만 지원합니다.
