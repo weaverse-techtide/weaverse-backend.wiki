@@ -173,18 +173,7 @@ python manage.py runserver
   - 장점: 코드 가독성 향상, 버그 감소, 일관성 유지
   - 단점: 엄격한 규칙으로 인한 초기 적응 기간 필요
 
-### 9) 결제 시스템: Stripe
-- 선택 이유:
-  - 안정적이고 보안이 강화된 결제 처리 시스템
-  - 다양한 결제 방식 지원 (신용카드, 계좌이체 등)
-  - 개발자 친화적인 API와 문서화
-  - 건당 수수료 모델 및 월 고정 비용 없음. 소규모 프로젝트에 유리.
-  - Test mode tokens으로 무료 테스트 가능.
-- Tradeoff:
-  - 장점: 쉬운 통합, 강력한 보안 기능
-  - 단점: 일부 국가에서 제한적일 수 있음, 수수료 구조
-
-### 10) 환경 관리: python-dotenv, venv, requirements.txt
+### 9) 환경 관리: python-dotenv, venv, requirements.txt
 - 선택 이유:
   - python-dotenv: 환경 변수 관리 용이
   - venv: 프로젝트별 독립적인 환경 구성
@@ -193,7 +182,7 @@ python manage.py runserver
   - 장점: 환경 설정의 일관성, 재현 가능성
   - 단점: 추가적인 설정 단계 필요, 의존성 관리의 수동성
 
-### 11) 주요 서드 파티 라이브러리
+### 10) 주요 서드 파티 라이브러리
 <details><summary>서드 파티 라이브러리 <strong>자세히 보기</strong></summary>
 
 #### django-cors-headers
@@ -321,7 +310,6 @@ python manage.py runserver
   - serializer_class 속성으로 하나의 serializer 클래스를 지정합니다. 필요한 경우 action별로 다른 serializer를 사용할 수 있습니다.
   - ModelSerializer를 사용하기로 합니다.
 - `views.py`
-  - Mixins와 GenericAPIView를 같이 사용하기로 합니다.
 - `urls.py`
   - Router를 사용하여 여러 URL 패턴을 자동으로 생성합니다.
 - `permissions.py`
