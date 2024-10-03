@@ -294,8 +294,6 @@ python manage.py runserver
   - 브랜치 관리: 작업이 완료된 개인 브랜치는 주기적으로 정리합니다.
 
 ## 7. Code Convention
-<details><summary>Convention <strong>자세히 보기</strong></summary>
-
 ### 1) 초기 설정
 - 가상환경: .`venv/`
 - 환경파일: `.env`
@@ -462,5 +460,4 @@ BREAKING CHANGE: 'port' 파라미터가 'url' 객체로 변경되었습니다.
 Closes: #234
 Signed-off-by: Jane Smith <jane@example.com>
 ```
-</details>
 </details>
