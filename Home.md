@@ -4,7 +4,7 @@
 
 * [GitHub 저장소](https://github.com/orgs/weaverse-techtide/repositories)
 * [프로젝트 소개 문서](https://github.com/weaverse-techtide/weaverse-backend/blob/main/README.md)
-* [APi 문서](https://www.notion.so/API-106edbf403f780b9a412d325e4a8a9aa)
+* [API 문서](https://www.notion.so/API-106edbf403f780b9a412d325e4a8a9aa)
 * [ERD](https://www.erdcloud.com/d/haB7P7cxb3BRujKXL)
 * [WBS](https://github.com/orgs/weaverse-techtide/projects/1)
 * [Wireframe](https://www.figma.com/board/9nmo3vsKy2YfRUo8KdzVrf/Weaverse?node-id=0-1&node-type=canvas&t=T2TAidYbgd3vVufn-0)
