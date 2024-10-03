@@ -310,6 +310,7 @@ python manage.py runserver
   - serializer_class 속성으로 하나의 serializer 클래스를 지정합니다. 필요한 경우 action별로 다른 serializer를 사용할 수 있습니다.
   - ModelSerializer를 사용하기로 합니다.
 - `views.py`
+  - Mixins와 GenericAPIView를 같이 사용합니다.
 - `urls.py`
   - Router를 사용하여 여러 URL 패턴을 자동으로 생성합니다.
 - `permissions.py`
