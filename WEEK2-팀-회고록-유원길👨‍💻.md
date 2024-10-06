@@ -8,6 +8,6 @@
   - [x] 호준 강사님 - 캐쉬데이터 생성 부분 부족한 부분 보완
 
 3. socail_Login 구현
-  - [] django-allauth 유연한 설계, 어려움
+  - django-allauth 유연한 설계, 어려움
   - [x] social-auth-app-django 소셜 로그인 특화, 이해부족
-  - [x] django-allauth 도전, requirements.txt 업데이트, settings 파일 수정 완료, 
+  - [] django-allauth 도전, requirements.txt 업데이트, settings 파일 수정 완료, 
