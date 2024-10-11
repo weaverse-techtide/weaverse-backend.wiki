@@ -93,7 +93,7 @@
 
         ### **결정**
         - **JWT 토큰 인증** 사용하기로 결정
-          - 결정 이유
+          결정 이유
             1. 서버 부하 최소화.
             2. 인증에 필요한 정보의 량이 작아서 네트워크 부하 증가 우려가 작다.
             3. 토큰 만료는 토큰 수명와 Blacklist 모델 통해서 관리 합니다.
@@ -101,9 +101,64 @@
             5. XSS와 같은 보안 위협에 대비하여 Refresh토큰을 Secure Cookies로 보냅니다. 
 
 	  - 토큰 인증 필요한 라이버리
+            PyJWT: JWT 토큰을 사용하여 인증 시스템을 구축하는 데 유용한 라이브러리입니다. 사용법이 간단하면서도 보안 기능을 제공하기 때문에, API 서버나 마이크로서비스와 같은 환경에서 널리 사용됩니다.
 	  - 토큰에 담은 필수 정보
-	  - refresh 토큰 처리 방법
-	    - 모델: BlacklistedToken
+            - "user_id"
+            - 권한 "is_staff" "is_superuser"
+            - 발급 시간 "iat"
+            - 필수 "nickname" "email"
+            - 특수 "image" - 편의성
+            - 수명 "exp"
+
+
+	  - refresh 토큰 처리 방법 RTR
+        **RTR(Refresh Token Rotation)**는 만료된 JWT 토큰을 처리하고 새 토큰을 발급하는 방식으로, 보안을 강화하는 데 중요한 방법 중 하나입니다. JWT 인증에서 **토큰 만료 처리**와 **토큰 갱신**이 중요한 이슈인데, 이 문제를 해결하는 하나의 전략이 **Refresh Token Rotation**입니다.
+
+        ### **Refresh Token Rotation(RTR) 개념**
+        RTR은 **갱신 토큰(Refresh Token)**을 한 번 사용할 때마다 새로운 갱신 토큰을 발급하고, 이전 갱신 토큰을 폐기하는 방식입니다. 이를 통해 만료된 토큰을 안전하게 관리할 수 있고, 보안을 강화할 수 있습니다.
+
+        ### **기본 원리**
+        1. **Access Token**: 만료 시간이 짧은 토큰으로, 사용자는 이 토큰을 통해 요청을 인증합니다.
+        2. **Refresh Token**: 만료 시간이 긴 토큰으로, Access Token이 만료되었을 때 새로운 Access Token을 발급받는 데 사용됩니다.
+        3. **토큰 순환**: 기존의 Refresh Token을 사용할 때마다 새로운 Refresh Token이 발급되며, 사용된 기존의 Refresh Token은 즉시 무효화됩니다.
+
+        ### **작동 방식**
+        1. **사용자 로그인 시**:
+           - 서버는 Access Token과 Refresh Token을 함께 발급합니다.
+           - Access Token은 클라이언트가 API 요청 시 인증하는 데 사용되고, Refresh Token은 클라이언트 측에 저장됩니다.
+   
+        2. **Access Token 만료 시**:
+           - 클라이언트는 만료된 Access Token과 Refresh Token을 서버로 전송합니다.
+           - 서버는 Refresh Token이 유효한지 확인하고, 유효하면 새로운 Access Token과 Refresh Token을 발급합니다.
+           - 이때, **기존의 Refresh Token은 폐기**되고 **새로운 Refresh Token**이 발급됩니다.
+
+        3. **Refresh Token 도난 방지**:
+           - 이전에 발급된 Refresh Token이 노출되어 악의적인 사용자가 이를 사용하려고 할 때, 해당 토큰은 이미 무효화되었기 때문에 재사용이 불가능합니다. 이를 통해 보안을 강화할 수 있습니다.
+
+        ### **RTR 사용 시 장점**
+        1. **보안성 강화**: Refresh Token을 한 번 사용할 때마다 새로운 토큰을 발급하여, 도난된 토큰의 재사용을 방지할 수 있습니다.
+        2. **토큰 탈취 위험 감소**: 누군가 Refresh Token을 탈취해도, 그 토큰은 이미 만료된 상태일 가능성이 크기 때문에 보안 위협을 줄일 수 있습니다.
+        3. **긴 세션 유지**: 짧은 Access Token의 수명을 유지하면서도, Refresh Token을 통해 사용자가 지속적으로 인증 상태를 유지할 수 있습니다.
+
+        ### **RTR 사용 시 고려 사항**
+        1. **클라이언트 측 보안**: Refresh Token은 클라이언트에서 안전하게 관리되어야 합니다. LocalStorage 대신 **HTTPOnly 쿠키** 등을 사용하는 것이 보안을 강화하는 데 도움이 됩니다.
+        2. **서버 측 저장소**: Rotation 전략을 사용하면, 이전 Refresh Token이 폐기되었는지 확인하기 위해 서버에서 관리할 필요가 있습니다. **Blacklist 모델** 또는 **Whitelist 모델**을 사용하여 발급된 Refresh Token을 관리해야 합니다.
+
+        ### **JWT와 Refresh Token 관리 흐름**
+
+        1. **로그인**: 
+           - 사용자 로그인 시 Access Token과 Refresh Token 발급.
+   
+        2. **Access Token 만료**: 
+           - Access Token이 만료되면, 클라이언트는 Refresh Token을 사용하여 새 Access Token을 요청.
+   
+        3. **Refresh Token Rotation**: 
+           - 서버는 Refresh Token을 검증한 후, 새로운 Access Token과 새로운 Refresh Token을 발급. 기존의 Refresh Token은 더 이상 사용할 수 없도록 폐기.
+
+        4. **Refresh Token 관리**:
+           - Blacklist를 사용하여 폐기된 Refresh Token이 다시 사용되지 않도록 관리.
+	   - 모델 추가: BlacklistedToken
+
 	  - 소셜 로그인
 	    - 구글 로그인
 		- 카카오 로그인
