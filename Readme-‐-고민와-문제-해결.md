@@ -112,13 +112,13 @@
            3. **긴 세션 유지**: 짧은 Access Token의 수명을 유지하면서도, Refresh Token를 통해 사용자가 지속적으로 인증 상태를 유지할 수 있습니다.
 
 
-       2. 소셜 로그인
+       3. 소셜 로그인
 	    - 구글 로그인
               - Google OAuth2를 사용해 사용자를 인증합니다
 	    - 카카오 로그인
               - 카카오 로그인 같은 방식으로 구현했지만, 인증 불가.
 	
-       3. 이슈
+       4. 이슈
                -  module 'jwt' has no attribute 'encode'
                - 원인: jwt와 PyJWT 동시 설치시 오류 발생
                - 해결: jwt와 PyJWT 삭제후 PyJWT 재설치
